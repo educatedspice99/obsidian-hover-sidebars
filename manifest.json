@@ -1,0 +1,9 @@
+{
+  "id": "hover-sidebars",
+  "name": "Hover Sidebars",
+  "version": "0.4.1",
+  "minAppVersion": "1.8.7",
+  "description": "Preview sidebars by hovering over window edges or sidebar buttons. Click a button to dock its sidebar.",
+  "author": "educatedspice99",
+  "isDesktopOnly": true
+}
