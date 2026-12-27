@@ -1,0 +1,54 @@
+.workspace:has(> .hover-sidebars-panel) {
+  position: relative;
+}
+
+.workspace > .hover-sidebars-panel:not([data-hover-sidebars-mode="pinned"]) {
+  position: absolute;
+  inset-block: var(--header-height, 40px) 0;
+  height: auto;
+  z-index: var(--layer-sidedock, 10);
+  max-width: min(80%, calc(100% - var(--hover-sidebars-offset, 0px)));
+  background-color: var(--background-secondary);
+}
+
+/* Some frame styles move the native button into the expanded sidebar header. */
+.workspace > .hover-sidebars-panel[data-hover-sidebars-mode="hover"]:has(.sidebar-toggle-button) {
+  inset-block-start: 0;
+}
+
+.workspace > .hover-sidebars-panel[data-hover-sidebars-mode="hover"] {
+  box-shadow: var(--shadow-s, 0 4px 16px rgb(0 0 0 / 18%));
+}
+
+/* With a hidden native frame, Obsidian can leave a toggle in the editor header
+   but move its window-controls padding to the open dock. Keep that space in
+   the editor header while the dock is floating below it. */
+.is-hidden-frameless:not(.is-fullscreen)
+  .workspace:has(> .hover-sidebars-panel[data-hover-sidebars-edge="left"][data-hover-sidebars-mode="hover"])
+  > .mod-root .workspace-tab-header-container:has(> .sidebar-toggle-button.mod-left) {
+  padding-left: calc(var(--size-4-2, 8px) + var(--frame-left-space, 0px));
+}
+
+.is-hidden-frameless:not(.is-fullscreen)
+  .workspace:has(> .hover-sidebars-panel[data-hover-sidebars-edge="right"][data-hover-sidebars-mode="hover"])
+  > .mod-root .workspace-tab-header-container:has(> .sidebar-toggle-button.mod-right) {
+  padding-right: calc(var(--size-4-2, 8px) + var(--frame-right-space, 0px));
+}
+
+.workspace > .hover-sidebars-panel:not([data-hover-sidebars-mode="pinned"])[data-hover-sidebars-edge="left"] {
+  left: var(--hover-sidebars-offset, 0px);
+}
+
+.workspace > .hover-sidebars-panel:not([data-hover-sidebars-mode="pinned"])[data-hover-sidebars-edge="right"] {
+  right: var(--hover-sidebars-offset, 0px);
+}
+
+/* Native open/close animates the inline width. The overlay keeps its full
+   width during the preview animation while Obsidian owns the resize handle. */
+.workspace > .hover-sidebars-panel:not([data-hover-sidebars-mode="pinned"])[style*="--hover-sidebars-width:"] {
+  width: var(--hover-sidebars-width) !important;
+}
+
+.workspace > .hover-sidebars-panel:is(.is-sidedock-collapsed, .is-collapsed) {
+  display: none !important;
+}
