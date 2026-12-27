@@ -1,0 +1,19 @@
+{
+  "name": "hover-sidebars",
+  "version": "0.4.1",
+  "license": "MIT",
+  "private": true,
+  "author": "educatedspice99",
+  "description": "Independently reveal Obsidian's desktop sidebars as overlays.",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "check": "tsc --noEmit",
+    "build": "npm run check && node esbuild.config.mjs --production",
+    "release:check": "node scripts/check-release.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "obsidian": "1.8.7",
+    "typescript": "5.9.3"
+  }
+}
